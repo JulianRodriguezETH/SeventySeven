@@ -1,0 +1,117 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { tunnels, getTunnel, isFree } from "@/data/tunnels";
+import TunnelArt from "@/components/TunnelArt";
+import TunnelActions from "@/components/TunnelActions";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return tunnels.map((t) => ({ slug: t.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const t = getTunnel((await params).slug);
+  return t ? { title: `${t.title} en Mac — SeventySeven`, description: t.tagline } : {};
+}
+
+export default async function TunnelPage({ params }: Props) {
+  const t = getTunnel((await params).slug);
+  if (!t) notFound();
+  const hasFile = t.status === "disponible" && !!t.file;
+
+  return (
+    <div className="wrap tunnel">
+      <Link href="/#catalogo" className="back">
+        ← Catálogo
+      </Link>
+
+      <div className="tunnel-head">
+        <TunnelArt title={t.title} hue={t.hue} large />
+        <div className="tunnel-intro">
+          <div className="tags">
+            <span className={isFree(t) ? "tag tag-free" : "tag"}>{isFree(t) ? "Gratis" : "Pago único"}</span>
+            {t.status === "proximamente" && <span className="tag tag-soon">Próximamente</span>}
+          </div>
+          <h1>{t.title}</h1>
+          <p className="lead">{t.tagline}</p>
+          <dl className="specs">
+            <div>
+              <dt>Cómo corre</dt>
+              <dd>{t.engine}</dd>
+            </div>
+            <div>
+              <dt>Necesitas</dt>
+              <dd>{t.requires}</dd>
+            </div>
+            {!isFree(t) && t.hours !== undefined && (
+              <div>
+                <dt>Trabajo en este túnel</dt>
+                <dd>
+                  {t.hoursFinal ? `${t.hours} h` : `~${t.hours} h (estimado, el precio puede ajustarse)`}
+                </dd>
+              </div>
+            )}
+          </dl>
+          <TunnelActions
+            slug={t.slug}
+            priceSol={t.priceSol}
+            available={t.status === "disponible"}
+            hasFile={hasFile}
+          />
+        </div>
+      </div>
+
+      <div className="tunnel-cols">
+        <section>
+          <h2>Qué incluye</h2>
+          <ul className="list">
+            {t.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+          {t.originals && (
+            <>
+              <h2>Exclusivo SeventySeven</h2>
+              <ul className="list list-star">
+                {t.originals.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+
+        <section>
+          {t.steps && (
+            <>
+              <h2>Instalación</h2>
+              <ol className="steps">
+                {t.steps.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
+            </>
+          )}
+          {t.links && (
+            <div className="links">
+              {t.links.map((l) => (
+                <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm">
+                  {l.label} ↗
+                </a>
+              ))}
+            </div>
+          )}
+          {t.notes && (
+            <div className="notes">
+              {t.notes.map((n) => (
+                <p key={n}>{n}</p>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}

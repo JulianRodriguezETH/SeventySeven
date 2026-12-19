@@ -1,0 +1,4 @@
+# Nunca subir archivos de túneles ni datos locales al deploy.
+private-files
+.data
+.env*
