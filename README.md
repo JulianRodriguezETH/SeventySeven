@@ -30,16 +30,11 @@ En desarrollo, sin Upstash, los pedidos se guardan en `.data/db.json`.
 
 Reglas (`lib/pricing.ts`):
 
-1. El precio se fija en **dólares** según las horas de trabajo del túnel.
-2. **Un túnel nunca cuesta más que el juego** (precio de lista en Steam, `gamePriceUsd`).
+1. El precio se fija en **dólares** y **sube con cada hora de trabajo**: US$0.20 por hora (mínimo US$2).
+2. **Un túnel nunca cuesta más que el juego** (precio de lista en Steam, `gamePriceUsd`). Al llegar ahí, el precio se queda fijo aunque sigamos trabajando.
 3. Se cobra en **SOL al cambio del momento** de la compra (`lib/sol-price.ts`, CoinGecko).
 
-| Horas de trabajo | Precio |
-|---|---|
-| hasta 10 h | US$2 |
-| 10 a 25 h | US$4 |
-| 25 a 50 h | US$7 |
-| más de 50 h | US$10 |
+Ejemplos: 25 h → US$5 · 40 h → US$8 · 100 h → US$20 · 400 h → tope en el precio del juego.
 
 Mientras un túnel está en desarrollo, `hours` es una estimación. Al terminarlo, se ponen las horas reales y `hoursFinal: true`.
 Un túnel de pago sin `gamePriceUsd` hace fallar el build a propósito.
