@@ -1,4 +1,4 @@
-import { priceForHours } from "@/lib/pricing";
+import { tunnelPriceUsd } from "@/lib/pricing";
 
 // Catálogo de túneles de SeventySeven.
 //
@@ -24,6 +24,8 @@ type TunnelInput = {
   hours?: number;
   /** false = las horas todavía son una estimación. */
   hoursFinal?: boolean;
+  /** Precio de lista del juego en Steam (USD). El túnel nunca cuesta más que esto. */
+  gamePriceUsd?: number;
   status: TunnelStatus;
   /** Cómo corre en Mac. */
   engine: string;
@@ -46,8 +48,8 @@ type TunnelInput = {
 };
 
 export type Tunnel = TunnelInput & {
-  /** Precio en SOL calculado por horas. 0 = gratis. */
-  priceSol: number;
+  /** Precio en USD (por horas, con tope en el precio del juego). 0 = gratis. Se cobra en SOL. */
+  priceUsd: number;
 };
 
 const catalog: TunnelInput[] = [
@@ -92,6 +94,7 @@ const catalog: TunnelInput[] = [
     title: "Elden Ring",
     tagline: "Las Tierras Intermedias en tu Mac, con un perfil afinado juego por juego.",
     hours: 40, // estimación
+    gamePriceUsd: 59.99, // precio de lista en Steam (US), verificar
     status: "proximamente",
     engine: "Wine + traducción DirectX → Metal, perfil dedicado",
     requires: "Elden Ring comprado en Steam (versión Windows)",
@@ -112,6 +115,7 @@ const catalog: TunnelInput[] = [
     title: "Final Fantasy VIII",
     tagline: "El clásico de 1999 con gráficos modernizados, a 60 FPS en tu Mac.",
     hours: 25, // estimación
+    gamePriceUsd: 11.99, // precio de lista en Steam (US), verificar
     status: "proximamente",
     engine: "Wine + driver moderno FFNx, perfil dedicado",
     requires: "Final Fantasy VIII comprado en Steam",
@@ -131,6 +135,7 @@ const catalog: TunnelInput[] = [
     title: "Sekiro: Shadows Die Twice",
     tagline: "Combate a 60 FPS estables en Apple Silicon.",
     hours: 20, // estimación
+    gamePriceUsd: 59.99, // precio de lista en Steam (US), verificar
     status: "proximamente",
     engine: "Wine + traducción DirectX → Metal, perfil dedicado",
     requires: "Sekiro comprado en Steam (versión Windows)",
@@ -143,6 +148,7 @@ const catalog: TunnelInput[] = [
     title: "Dark Souls III",
     tagline: "Clásico de FromSoftware, afinado para Mac.",
     hours: 20, // estimación
+    gamePriceUsd: 59.99, // precio de lista en Steam (US), verificar
     status: "proximamente",
     engine: "Wine + traducción DirectX → Metal, perfil dedicado",
     requires: "Dark Souls III comprado en Steam (versión Windows)",
@@ -153,15 +159,18 @@ const catalog: TunnelInput[] = [
   },
 ];
 
-export const tunnels: Tunnel[] = catalog.map((t) => ({
-  ...t,
-  priceSol: t.free ? 0 : priceForHours(t.hours ?? 0),
-}));
+export const tunnels: Tunnel[] = catalog.map((t) => {
+  if (!t.free && !(t.gamePriceUsd && t.gamePriceUsd > 0)) {
+    // Sin precio del juego no se puede aplicar el tope: mejor fallar que vender mal.
+    throw new Error(`El túnel de pago "${t.slug}" necesita gamePriceUsd.`);
+  }
+  return { ...t, priceUsd: t.free ? 0 : tunnelPriceUsd(t.hours ?? 0, t.gamePriceUsd!) };
+});
 
 export function getTunnel(slug: string): Tunnel | undefined {
   return tunnels.find((t) => t.slug === slug);
 }
 
 export function isFree(t: Tunnel): boolean {
-  return t.priceSol <= 0;
+  return t.priceUsd <= 0;
 }

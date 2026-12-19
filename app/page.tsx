@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { tunnels, isFree } from "@/data/tunnels";
 import TunnelArt from "@/components/TunnelArt";
+import { formatUsd } from "@/lib/pricing";
 
 export default function Home() {
   return (
@@ -15,7 +16,7 @@ export default function Home() {
           </h1>
           <p className="lead">
             Nada de "a veces anda, a veces no". Cada túnel de SeventySeven se prueba juego por juego, con
-            presets por chip, mods y shaders listos. Pagas solo por el juego que quieres jugar, una vez, en SOL.
+            presets por chip, mods y shaders listos. Pagas solo por el juego que quieres jugar, una vez, en SOL, y un túnel nunca cuesta más que el juego.
           </p>
           <div className="hero-cta">
             <a href="#catalogo" className="btn btn-primary btn-lg">
@@ -38,7 +39,7 @@ export default function Home() {
                 <div className="card-top">
                   <h3>{t.title}</h3>
                   <span className={isFree(t) ? "tag tag-free" : "tag"}>
-                    {isFree(t) ? "Gratis" : `${t.priceSol} SOL`}
+                    {isFree(t) ? "Gratis" : formatUsd(t.priceUsd)}
                   </span>
                 </div>
                 <p className="muted">{t.tagline}</p>

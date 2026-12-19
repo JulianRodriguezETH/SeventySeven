@@ -7,7 +7,14 @@ import { Transaction } from "@solana/web3.js";
 import { useAccount } from "./Providers";
 import { explorerTx } from "@/lib/config";
 
-type Props = { slug: string; priceSol: number; available: boolean; hasFile: boolean };
+type Props = {
+  slug: string;
+  priceUsd: number;
+  /** Precio aproximado en SOL al cambio actual (el exacto se fija al comprar). */
+  approxSol: number | null;
+  available: boolean;
+  hasFile: boolean;
+};
 
 function base64ToBytes(b64: string): Uint8Array {
   const bin = atob(b64);
@@ -18,7 +25,7 @@ function base64ToBytes(b64: string): Uint8Array {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export default function TunnelActions({ slug, priceSol, available, hasFile }: Props) {
+export default function TunnelActions({ slug, priceUsd, approxSol, available, hasFile }: Props) {
   const { connection } = useConnection();
   const { publicKey, sendTransaction } = useWallet();
   const { setVisible } = useWalletModal();
@@ -27,7 +34,9 @@ export default function TunnelActions({ slug, priceSol, available, hasFile }: Pr
   const [error, setError] = useState<string | null>(null);
   const [paidSig, setPaidSig] = useState<string | null>(null);
 
-  const free = priceSol <= 0;
+  const free = priceUsd <= 0;
+  const usd = `US$${priceUsd.toFixed(2)}`;
+  const sol = approxSol ? `≈ ${approxSol} SOL` : "se paga en SOL";
   const isOwner = owned.includes(slug);
   const downloadHref = `/api/download/${slug}`;
 
@@ -47,7 +56,8 @@ export default function TunnelActions({ slug, priceSol, available, hasFile }: Pr
   if (!available) {
     return (
       <div className="actions">
-        <div className="price">{priceSol} SOL</div>
+        <div className="price">{usd}</div>
+        <p className="fine">{sol}</p>
         <button className="btn btn-lg" disabled>
           Próximamente
         </button>
@@ -92,7 +102,7 @@ export default function TunnelActions({ slug, priceSol, available, hasFile }: Pr
       const data = await r.json();
       if (!r.ok) throw new Error(data.error || "No se pudo crear el pedido.");
 
-      setBusy("Confirma el pago en tu wallet…");
+      setBusy(`Confirma el pago de ${data.priceSol} SOL en tu wallet…`);
       const tx = Transaction.from(base64ToBytes(data.transaction));
       await sendTransaction(tx, connection);
 
@@ -126,13 +136,14 @@ export default function TunnelActions({ slug, priceSol, available, hasFile }: Pr
 
   return (
     <div className="actions">
-      <div className="price">{priceSol} SOL</div>
+      <div className="price">{usd}</div>
+      <p className="fine">{sol}</p>
       <button className="btn btn-primary btn-lg" onClick={buy} disabled={!!busy}>
-        {busy ? "Procesando…" : publicKey ? `Comprar por ${priceSol} SOL` : "Conectar wallet para comprar"}
+        {busy ? "Procesando…" : publicKey ? `Comprar por ${usd}` : "Conectar wallet para comprar"}
       </button>
       {busy && <p className="status">{busy}</p>}
       {error && <p className="status status-error">{error}</p>}
-      <p className="fine">Pago único. Es tuyo para siempre en esta wallet.</p>
+      <p className="fine">Pago único en SOL al cambio del momento. Es tuyo para siempre en esta wallet.</p>
     </div>
   );
 }

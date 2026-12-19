@@ -4,6 +4,11 @@ import type { Metadata } from "next";
 import { tunnels, getTunnel, isFree } from "@/data/tunnels";
 import TunnelArt from "@/components/TunnelArt";
 import TunnelActions from "@/components/TunnelActions";
+import { formatUsd } from "@/lib/pricing";
+import { getSolUsd, usdToSol } from "@/lib/sol-price";
+
+// El precio en SOL se recalcula cada 5 minutos.
+export const revalidate = 300;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,6 +25,8 @@ export default async function TunnelPage({ params }: Props) {
   const t = getTunnel((await params).slug);
   if (!t) notFound();
   const hasFile = t.status === "disponible" && !!t.file;
+  const solUsd = isFree(t) ? null : await getSolUsd().catch(() => null);
+  const approxSol = solUsd ? usdToSol(t.priceUsd, solUsd) : null;
 
   return (
     <div className="wrap tunnel">
@@ -45,6 +52,12 @@ export default async function TunnelPage({ params }: Props) {
               <dt>Necesitas</dt>
               <dd>{t.requires}</dd>
             </div>
+            {!isFree(t) && t.gamePriceUsd !== undefined && (
+              <div>
+                <dt>El juego cuesta en Steam</dt>
+                <dd>{formatUsd(t.gamePriceUsd)} · el túnel nunca cuesta más que el juego</dd>
+              </div>
+            )}
             {!isFree(t) && t.hours !== undefined && (
               <div>
                 <dt>Trabajo en este túnel</dt>
@@ -56,7 +69,8 @@ export default async function TunnelPage({ params }: Props) {
           </dl>
           <TunnelActions
             slug={t.slug}
-            priceSol={t.priceSol}
+            priceUsd={t.priceUsd}
+            approxSol={approxSol}
             available={t.status === "disponible"}
             hasFile={hasFile}
           />

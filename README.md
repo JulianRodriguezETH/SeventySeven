@@ -28,16 +28,21 @@ En desarrollo, sin Upstash, los pedidos se guardan en `.data/db.json`.
 
 ## Precio de cada túnel
 
-El precio sale de las horas de trabajo (`lib/pricing.ts`):
+Reglas (`lib/pricing.ts`):
+
+1. El precio se fija en **dólares** según las horas de trabajo del túnel.
+2. **Un túnel nunca cuesta más que el juego** (precio de lista en Steam, `gamePriceUsd`).
+3. Se cobra en **SOL al cambio del momento** de la compra (`lib/sol-price.ts`, CoinGecko).
 
 | Horas de trabajo | Precio |
 |---|---|
-| hasta 10 h | 0.05 SOL |
-| 10 a 25 h | 0.1 SOL |
-| 25 a 50 h | 0.2 SOL |
-| más de 50 h | 0.3 SOL |
+| hasta 10 h | US$2 |
+| 10 a 25 h | US$4 |
+| 25 a 50 h | US$7 |
+| más de 50 h | US$10 |
 
 Mientras un túnel está en desarrollo, `hours` es una estimación. Al terminarlo, se ponen las horas reales y `hoursFinal: true`.
+Un túnel de pago sin `gamePriceUsd` hace fallar el build a propósito.
 
 ## Agregar un túnel
 
@@ -63,5 +68,6 @@ Variables necesarias:
 | `NEXT_PUBLIC_SOLANA_RPC_URL` | RPC propio (Helius, QuickNode…); el público tiene límites |
 | `SELLER_WALLET` | Wallet que recibe los pagos |
 | `SESSION_SECRET` | `openssl rand -hex 32` |
+| `SOL_USD_OVERRIDE` | Solo pruebas: fija el cambio SOL/USD |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Base de datos de pedidos |
 | `R2_ACCOUNT_ID` / `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` / `R2_BUCKET` | Bucket privado con los zips |
