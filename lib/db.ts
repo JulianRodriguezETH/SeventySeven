@@ -84,8 +84,9 @@ class FileStore implements Store {
 }
 
 function makeStore(): Store {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  // Nombres de Upstash directo o de la integración de Vercel (KV_REST_API_*)
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
   if (url && token) return new RedisStore(new Redis({ url, token }));
   if (process.env.NODE_ENV === "production") {
     throw new Error("Configura UPSTASH_REDIS_REST_URL y UPSTASH_REDIS_REST_TOKEN en producción.");

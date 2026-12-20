@@ -12,3 +12,4 @@ npm-debug.log*
 # Los archivos de los túneles nunca van al repo
 private-files/*
 !private-files/README.md
+.env*
