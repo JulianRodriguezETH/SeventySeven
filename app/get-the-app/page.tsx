@@ -36,20 +36,8 @@ export default function GetTheApp() {
           <h2>Install</h2>
           <ol className="steps">
             <li>Open SeventySeven.dmg and drag SeventySeven into Applications.</li>
-            <li>Open SeventySeven from Applications.</li>
-            <li>
-              The first time, macOS says it can&rsquo;t verify the app. Click <b>Done</b>, then open{" "}
-              <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to
-              &ldquo;SeventySeven was blocked&rdquo;. Confirm with your password.
-            </li>
-            <li>After that it opens normally, every time.</li>
+            <li>Open SeventySeven from Applications. It&rsquo;s signed and notarized by Apple, so it opens like any other app.</li>
           </ol>
-          <div className="notes inked">
-            <p>
-              Why the warning? SeventySeven is an independent project and the app is not yet signed with an Apple
-              developer certificate. Nothing in it needs special permissions.
-            </p>
-          </div>
         </section>
         <section>
           <h2>Then</h2>
