@@ -9,13 +9,13 @@ import { verifyPayment } from "@/lib/solana";
 // confirmado): el navegador reintenta.
 export async function POST(req: Request) {
   const wallet = await getSessionWallet();
-  if (!wallet) return err(401, "Inicia sesión con tu wallet primero.");
+  if (!wallet) return err(401, "Sign in with your wallet first.");
 
   const { reference } = await req.json().catch(() => ({}));
-  if (typeof reference !== "string") return err(400, "Falta la referencia del pedido.");
+  if (typeof reference !== "string") return err(400, "Missing order reference.");
 
   const order = await db().get<PendingOrder>(keys.order(reference));
-  if (!order || order.wallet !== wallet) return err(404, "Pedido no encontrado.");
+  if (!order || order.wallet !== wallet) return err(404, "Order not found.");
 
   const result = await verifyPayment({ reference, buyer: wallet, lamports: order.lamports });
   if (!result.ok) {
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   // Una firma solo puede pagar un pedido.
   const first = await db().setIfAbsent(keys.sig(result.signature), reference);
   if (!first && (await db().get<string>(keys.sig(result.signature))) !== reference) {
-    return err(409, "Ese pago ya se usó para otro pedido.");
+    return err(409, "That payment was already used for another order.");
   }
 
   const purchase: Purchase = {

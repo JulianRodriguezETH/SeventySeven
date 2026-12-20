@@ -10,14 +10,14 @@ import { getTunnel, isFree } from "@/data/tunnels";
 // Crea un pedido para un túnel y devuelve la transacción para firmar.
 export async function POST(req: Request) {
   const wallet = await getSessionWallet();
-  if (!wallet) return err(401, "Inicia sesión con tu wallet primero.");
+  if (!wallet) return err(401, "Sign in with your wallet first.");
 
   const { slug } = await req.json().catch(() => ({}));
   const tunnel = typeof slug === "string" ? getTunnel(slug) : undefined;
-  if (!tunnel) return err(404, "Ese túnel no existe.");
-  if (isFree(tunnel)) return err(400, "Este túnel es gratis, no hace falta pagar.");
-  if (tunnel.status !== "disponible") return err(400, "Este túnel todavía no está a la venta.");
-  if (await hasPurchased(wallet, tunnel.slug)) return err(409, "Ya tienes este túnel.");
+  if (!tunnel) return err(404, "That tunnel does not exist.");
+  if (isFree(tunnel)) return err(400, "This tunnel is free, no payment needed.");
+  if (tunnel.status !== "disponible") return err(400, "This tunnel is not on sale yet.");
+  if (await hasPurchased(wallet, tunnel.slug)) return err(409, "You already own this tunnel.");
 
   // El precio SIEMPRE sale del servidor, nunca del navegador.
   // Se fija en USD y se convierte a SOL al cambio de este momento.
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
   try {
     solUsd = await getSolUsd();
   } catch {
-    return err(503, "No pudimos obtener el precio de SOL. Inténtalo en un minuto.");
+    return err(503, "Could not get the SOL price. Try again in a minute.");
   }
   const priceSol = usdToSol(tunnel.priceUsd, solUsd);
   const lamports = solToLamports(priceSol);

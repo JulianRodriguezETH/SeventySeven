@@ -7,7 +7,7 @@ import { loginMessage } from "@/lib/session";
 export async function POST(req: Request) {
   const { wallet } = await req.json().catch(() => ({}));
   const pk = parseWallet(wallet);
-  if (!pk) return err(400, "Wallet inválida.");
+  if (!pk) return err(400, "Invalid wallet.");
   const nonce = randomBytes(16).toString("hex");
   await db().set(keys.nonce(pk.toBase58()), nonce, 300);
   return NextResponse.json({ message: loginMessage(pk.toBase58(), nonce) });

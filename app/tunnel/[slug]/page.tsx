@@ -18,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = getTunnel((await params).slug);
-  return t ? { title: `${t.title} en Mac — SeventySeven`, description: t.tagline } : {};
+  return t ? { title: `${t.title} on Mac — SeventySeven`, description: t.tagline } : {};
 }
 
 export default async function TunnelPage({ params }: Props) {
@@ -31,38 +31,38 @@ export default async function TunnelPage({ params }: Props) {
   return (
     <div className="wrap tunnel">
       <Link href="/#catalogo" className="back">
-        ← Catálogo
+        ← Catalog
       </Link>
 
       <div className="tunnel-head">
-        <TunnelArt title={t.title} hue={t.hue} large />
+        <TunnelArt title={t.title} large />
         <div className="tunnel-intro">
           <div className="tags">
-            <span className={isFree(t) ? "tag tag-free" : "tag"}>{isFree(t) ? "Gratis" : "Pago único"}</span>
-            {t.status === "proximamente" && <span className="tag tag-soon">Próximamente</span>}
+            <span className={isFree(t) ? "tag tag-free" : "tag"}>{isFree(t) ? "Free" : "One-time payment"}</span>
+            {t.status === "proximamente" && <span className="tag tag-soon">Coming soon</span>}
           </div>
           <h1>{t.title}</h1>
           <p className="lead">{t.tagline}</p>
           <dl className="specs">
             <div>
-              <dt>Cómo corre</dt>
+              <dt>How it runs</dt>
               <dd>{t.engine}</dd>
             </div>
             <div>
-              <dt>Necesitas</dt>
+              <dt>You need</dt>
               <dd>{t.requires}</dd>
             </div>
             {!isFree(t) && t.gamePriceUsd !== undefined && (
               <div>
-                <dt>El juego cuesta en Steam</dt>
-                <dd>{formatUsd(t.gamePriceUsd)} · el túnel nunca cuesta más que el juego</dd>
+                <dt>The game costs on Steam</dt>
+                <dd>{formatUsd(t.gamePriceUsd)} · a tunnel never costs more than the game</dd>
               </div>
             )}
             {!isFree(t) && t.hours !== undefined && (
               <div>
-                <dt>Trabajo en este túnel</dt>
+                <dt>Work on this tunnel</dt>
                 <dd>
-                  {t.hoursFinal ? `${t.hours} h` : `~${t.hours} h (estimado, el precio puede ajustarse)`}
+                  {t.hoursFinal ? `${t.hours} h` : `~${t.hours} h (estimate, price may change)`}
                 </dd>
               </div>
             )}
@@ -79,7 +79,7 @@ export default async function TunnelPage({ params }: Props) {
 
       <div className="tunnel-cols">
         <section>
-          <h2>Qué incluye</h2>
+          <h2>What you get</h2>
           <ul className="list">
             {t.features.map((f) => (
               <li key={f}>{f}</li>
@@ -87,7 +87,7 @@ export default async function TunnelPage({ params }: Props) {
           </ul>
           {t.originals && (
             <>
-              <h2>Exclusivo SeventySeven</h2>
+              <h2>SeventySeven exclusives</h2>
               <ul className="list list-star">
                 {t.originals.map((f) => (
                   <li key={f}>{f}</li>
@@ -100,7 +100,7 @@ export default async function TunnelPage({ params }: Props) {
         <section>
           {t.steps && (
             <>
-              <h2>Instalación</h2>
+              <h2>Setup</h2>
               <ol className="steps">
                 {t.steps.map((s) => (
                   <li key={s}>{s}</li>
@@ -118,7 +118,7 @@ export default async function TunnelPage({ params }: Props) {
             </div>
           )}
           {t.notes && (
-            <div className="notes">
+            <div className="notes inked">
               {t.notes.map((n) => (
                 <p key={n}>{n}</p>
               ))}

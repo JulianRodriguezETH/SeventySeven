@@ -14,19 +14,18 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="wrap header-row">
-        <Link href="/" className="brand" aria-label="SeventySeven, inicio">
-          <span className="brand-mark">77</span>
-          <span className="brand-name">SeventySeven</span>
+        <Link href="/" className="brand" aria-label="SeventySeven home">
+          <span className="logo">SeventySeven</span>
         </Link>
         <nav className="header-actions">
           {needsLogin && (
             <button className="btn btn-primary btn-sm" onClick={() => login().catch(() => undefined)}>
-              Iniciar sesión
+              Sign in
             </button>
           )}
           {sessionWallet && !needsLogin && (
             <button className="btn btn-ghost btn-sm" onClick={() => logout()}>
-              Salir
+              Sign out
             </button>
           )}
           <WalletButton />

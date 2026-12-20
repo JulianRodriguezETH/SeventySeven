@@ -36,17 +36,17 @@ export default function TunnelActions({ slug, priceUsd, approxSol, available, ha
 
   const free = priceUsd <= 0;
   const usd = `US$${priceUsd.toFixed(2)}`;
-  const sol = approxSol ? `≈ ${approxSol} SOL` : "se paga en SOL";
+  const sol = approxSol ? `≈ ${approxSol} SOL` : "paid in SOL";
   const isOwner = owned.includes(slug);
   const downloadHref = `/api/download/${slug}`;
 
   if (free) {
     return (
       <div className="actions">
-        <div className="price price-free">Gratis</div>
+        <div className="price price-free">Free</div>
         {hasFile ? (
           <a className="btn btn-primary btn-lg" href={downloadHref}>
-            Descargar pack SeventySeven
+            Download SeventySeven pack
           </a>
         ) : null}
       </div>
@@ -59,7 +59,7 @@ export default function TunnelActions({ slug, priceUsd, approxSol, available, ha
         <div className="price">{usd}</div>
         <p className="fine">{sol}</p>
         <button className="btn btn-lg" disabled>
-          Próximamente
+          Coming soon
         </button>
       </div>
     );
@@ -68,13 +68,13 @@ export default function TunnelActions({ slug, priceUsd, approxSol, available, ha
   if (isOwner) {
     return (
       <div className="actions">
-        <div className="price price-owned">Ya es tuyo</div>
+        <div className="price price-owned">You own this</div>
         <a className="btn btn-primary btn-lg" href={downloadHref}>
-          Descargar túnel
+          Download tunnel
         </a>
         {paidSig && (
           <a className="tx-link" href={explorerTx(paidSig)} target="_blank" rel="noreferrer">
-            Ver pago en Solscan
+            View payment on Solscan
           </a>
         )}
       </div>
@@ -89,24 +89,24 @@ export default function TunnelActions({ slug, priceUsd, approxSol, available, ha
         return;
       }
       if (sessionWallet !== publicKey.toBase58()) {
-        setBusy("Firma el mensaje en tu wallet para iniciar sesión…");
-        if (!(await login())) throw new Error("No se pudo iniciar sesión.");
+        setBusy("Sign the message in your wallet to sign in…");
+        if (!(await login())) throw new Error("Could not sign in.");
       }
 
-      setBusy("Preparando el pedido…");
+      setBusy("Preparing your order…");
       const r = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ slug }),
       });
       const data = await r.json();
-      if (!r.ok) throw new Error(data.error || "No se pudo crear el pedido.");
+      if (!r.ok) throw new Error(data.error || "Could not create the order.");
 
-      setBusy(`Confirma el pago de ${data.priceSol} SOL en tu wallet…`);
+      setBusy(`Confirm the ${data.priceSol} SOL payment in your wallet…`);
       const tx = Transaction.from(base64ToBytes(data.transaction));
       await sendTransaction(tx, connection);
 
-      setBusy("Verificando el pago en la blockchain…");
+      setBusy("Verifying the payment on-chain…");
       for (let i = 0; i < 45; i++) {
         const c = await fetch("/api/checkout/confirm", {
           method: "POST",
@@ -118,17 +118,17 @@ export default function TunnelActions({ slug, priceUsd, approxSol, available, ha
           continue;
         }
         const res = await c.json();
-        if (!c.ok) throw new Error(res.error || "No se pudo verificar el pago.");
+        if (!c.ok) throw new Error(res.error || "Could not verify the payment.");
         setPaidSig(res.signature);
         await refresh();
         return;
       }
       throw new Error(
-        "El pago tarda en confirmarse. Si ya salió de tu wallet, recarga la página en un minuto."
+        "The payment is taking a while to confirm. If it already left your wallet, reload the page in a minute."
       );
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
-      setError(/reject|cancel/i.test(msg) ? "Cancelaste la operación en tu wallet." : msg);
+      setError(/reject|cancel/i.test(msg) ? "You cancelled in your wallet." : msg);
     } finally {
       setBusy(null);
     }
@@ -139,11 +139,11 @@ export default function TunnelActions({ slug, priceUsd, approxSol, available, ha
       <div className="price">{usd}</div>
       <p className="fine">{sol}</p>
       <button className="btn btn-primary btn-lg" onClick={buy} disabled={!!busy}>
-        {busy ? "Procesando…" : publicKey ? `Comprar por ${usd}` : "Conectar wallet para comprar"}
+        {busy ? "Processing…" : publicKey ? `Buy for ${usd}` : "Connect wallet to buy"}
       </button>
       {busy && <p className="status">{busy}</p>}
       {error && <p className="status status-error">{error}</p>}
-      <p className="fine">Pago único en SOL al cambio del momento. Es tuyo para siempre en esta wallet.</p>
+      <p className="fine">One-time payment in SOL at the current rate. Yours forever on this wallet.</p>
     </div>
   );
 }

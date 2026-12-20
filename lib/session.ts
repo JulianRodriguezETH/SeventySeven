@@ -47,8 +47,8 @@ export async function getSessionWallet(): Promise<string | null> {
 
 export function loginMessage(wallet: string, nonce: string): string {
   return [
-    "SeventySeven: inicia sesión con tu wallet.",
-    "Esto no envía ninguna transacción ni cuesta SOL.",
+    "SeventySeven: sign in with your wallet.",
+    "This does not send any transaction or cost any SOL.",
     "",
     `Wallet: ${wallet}`,
     `Nonce: ${nonce}`,

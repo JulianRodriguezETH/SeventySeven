@@ -72,5 +72,5 @@ export async function verifyPayment(opts: {
     const received = tx.meta.postBalances[i] - tx.meta.preBalances[i];
     if (received >= opts.lamports) return { ok: true, signature: s.signature };
   }
-  return { ok: false, pending: false, reason: "No se encontró un pago válido para este pedido." };
+  return { ok: false, pending: false, reason: "No valid payment was found for this order." };
 }

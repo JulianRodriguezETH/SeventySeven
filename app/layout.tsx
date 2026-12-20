@@ -1,31 +1,35 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Yellowtail } from "next/font/google";
 import Providers from "@/components/Providers";
 import Header from "@/components/Header";
 import "./globals.css";
 
+const inter = Inter({ subsets: ["latin"], weight: ["100", "200", "300", "400"], variable: "--font-inter" });
+const script = Yellowtail({ subsets: ["latin"], weight: "400", variable: "--font-script" });
+
 export const metadata: Metadata = {
-  title: "SeventySeven — Túneles de juegos para Mac",
+  title: "SeventySeven — Game tunnels for Mac",
   description:
-    "Juegos afinados uno por uno para correr como nativos en Mac con Apple Silicon. Paga solo por el que quieres jugar, en SOL.",
+    "Games tuned one by one to run like native on Apple Silicon Macs. Pay only for the game you want to play, in SOL.",
   icons: { icon: "/favicon-32x32.png", apple: "/apple-touch-icon.png" },
   manifest: "/site.webmanifest",
 };
 
-export const viewport: Viewport = { themeColor: "#0b0b10" };
+export const viewport: Viewport = { themeColor: "#000000" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="en" className={`${inter.variable} ${script.variable}`}>
       <body>
         <Providers>
           <Header />
           <main>{children}</main>
           <footer className="site-footer">
             <div className="wrap footer-row">
-              <span>© {new Date().getFullYear()} SeventySeven</span>
+              <span className="logo">SeventySeven</span>
               <span className="muted">
-                SeventySeven no vende ni distribuye juegos. Cada túnel necesita tu propia copia legal del juego.
-                Todas las marcas pertenecen a sus dueños.
+                SeventySeven does not sell or distribute games. Every tunnel requires your own legal copy of the game.
+                All trademarks belong to their owners.
               </span>
             </div>
           </footer>

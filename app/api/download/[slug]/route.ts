@@ -14,17 +14,17 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const tunnel = getTunnel(slug);
   if (!tunnel || !tunnel.file || tunnel.status !== "disponible") {
-    return err(404, "No hay descarga para este túnel.");
+    return err(404, "There is no download for this tunnel.");
   }
 
   if (!isFree(tunnel)) {
     const wallet = await getSessionWallet();
-    if (!wallet) return err(401, "Inicia sesión con tu wallet.");
-    if (!(await hasPurchased(wallet, slug))) return err(403, "Todavía no compraste este túnel.");
+    if (!wallet) return err(401, "Sign in with your wallet.");
+    if (!(await hasPurchased(wallet, slug))) return err(403, "You have not bought this tunnel yet.");
   }
 
   const dl = await getDownload(tunnel.file);
-  if (dl.kind === "missing") return err(404, "La descarga todavía no está lista. Vuelve pronto.");
+  if (dl.kind === "missing") return err(404, "The download is not ready yet. Check back soon.");
   if (dl.kind === "redirect") {
     const res = NextResponse.redirect(dl.url, 302);
     res.headers.set("Cache-Control", "private, no-store");

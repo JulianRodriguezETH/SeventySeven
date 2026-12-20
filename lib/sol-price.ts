@@ -9,10 +9,10 @@ export async function getSolUsd(): Promise<number> {
   const override = Number(process.env.SOL_USD_OVERRIDE);
   if (override > 0) return override; // para pruebas locales
   const r = await fetch(URL, { next: { revalidate: 300 } });
-  if (!r.ok) throw new Error(`No se pudo obtener el precio de SOL (${r.status}).`);
+  if (!r.ok) throw new Error(`Could not get the SOL price (${r.status}).`);
   const data = await r.json();
   const usd = Number(data?.solana?.usd);
-  if (!(usd > 0)) throw new Error("Precio de SOL inválido.");
+  if (!(usd > 0)) throw new Error("Invalid SOL price.");
   return usd;
 }
 

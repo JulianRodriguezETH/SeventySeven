@@ -3,10 +3,10 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="wrap section center">
-      <h1>Este túnel no existe</h1>
-      <p className="muted">Puede que todavía lo estemos construyendo.</p>
+      <h1>This tunnel does not exist</h1>
+      <p className="muted">We may still be building it.</p>
       <Link href="/" className="btn btn-primary">
-        Volver al catálogo
+        Back to catalog
       </Link>
     </div>
   );
