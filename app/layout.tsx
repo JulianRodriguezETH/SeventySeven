@@ -11,7 +11,15 @@ export const metadata: Metadata = {
   title: "SeventySeven — Game tunnels for Mac",
   description:
     "Games tuned one by one to run like native on Apple Silicon Macs. Pay only for the game you want to play, in SOL.",
-  icons: { icon: "/favicon-32x32.png", apple: "/apple-touch-icon.png" },
+  // ?v=2: forces browsers to fetch the new icon instead of a cached one
+  icons: {
+    icon: [
+      { url: "/favicon-32x32.png?v=2", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png?v=2", sizes: "16x16", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico?v=2",
+    apple: "/apple-touch-icon.png?v=2",
+  },
   manifest: "/site.webmanifest",
 };
 

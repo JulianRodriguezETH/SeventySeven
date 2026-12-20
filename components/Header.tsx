@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useWallet } from "@solana/wallet-adapter-react";
 import WalletButton from "./WalletButton";
 import { useAccount } from "./Providers";
 
 export default function Header() {
   const { publicKey } = useWallet();
+  // The home page already shows the big logo in the hero
+  const isHome = usePathname() === "/";
   const { sessionWallet, login, logout } = useAccount();
   const connected = publicKey?.toBase58();
   const needsLogin = connected && connected !== sessionWallet;
@@ -15,7 +18,7 @@ export default function Header() {
     <header className="site-header">
       <div className="wrap header-row">
         <Link href="/" className="brand" aria-label="SeventySeven home">
-          <span className="logo">SeventySeven</span>
+          {!isHome && <span className="logo">SeventySeven</span>}
         </Link>
         <nav className="header-actions">
           {needsLogin && (

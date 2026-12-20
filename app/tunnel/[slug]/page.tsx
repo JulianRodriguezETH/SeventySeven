@@ -45,27 +45,9 @@ export default async function TunnelPage({ params }: Props) {
           <p className="lead">{t.tagline}</p>
           <dl className="specs">
             <div>
-              <dt>How it runs</dt>
-              <dd>{t.engine}</dd>
-            </div>
-            <div>
               <dt>You need</dt>
               <dd>{t.requires}</dd>
             </div>
-            {!isFree(t) && t.gamePriceUsd !== undefined && (
-              <div>
-                <dt>The game costs on Steam</dt>
-                <dd>{formatUsd(t.gamePriceUsd)} · a tunnel never costs more than the game</dd>
-              </div>
-            )}
-            {!isFree(t) && t.hours !== undefined && (
-              <div>
-                <dt>Work on this tunnel</dt>
-                <dd>
-                  {t.hoursFinal ? `${t.hours} h` : `~${t.hours} h (estimate, price may change)`}
-                </dd>
-              </div>
-            )}
           </dl>
           <TunnelActions
             slug={t.slug}

@@ -16,6 +16,7 @@ export default function Home() {
         <div className="wrap hero-grid">
           <div>
             <p className="eyebrow">For Apple Silicon Macs · M1 to M4</p>
+            <span className="logo logo-lg">SeventySeven</span>
             <h1>
               Every game, tuned by hand
               <br />

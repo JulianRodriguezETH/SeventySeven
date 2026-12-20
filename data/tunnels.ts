@@ -121,7 +121,6 @@ const catalog: TunnelInput[] = [
       "Press Play.",
     ],
     notes: [
-      "Includes FFNx 1.26 (GPL-3.0) with our speed boost patch. Source code and credits ship with the tunnel.",
       "You need your own copy of FINAL FANTASY VIII on Steam. We never sell or share the game.",
     ],
     file: "final-fantasy-viii.s77",
