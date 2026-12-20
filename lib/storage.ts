@@ -5,9 +5,9 @@ import { createHmac } from "crypto";
 import { S3Client, GetObjectCommand, HeadObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
-// Los archivos de los túneles viven en un bucket PRIVADO de Cloudflare R2.
-// Nunca en el repo ni dentro del deploy de la web.
-// En desarrollo, sin R2 configurado, se leen de ./private-files.
+// Tunnel files live in a PRIVATE Cloudflare R2 bucket.
+// Never in the repo or inside the website deployment.
+// In development, without R2 configured, they are read from ./private-files.
 
 const r2 = (() => {
   const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = process.env;
@@ -29,8 +29,8 @@ export type Download =
 
 const LINK_TTL_SECONDS = 300;
 
-// Opción preferida: Worker de Cloudflare junto al bucket (workers/downloads). La web firma
-// "<archivo>:<vence>" con DOWNLOAD_SECRET y el Worker solo entrega si la firma es válida.
+// Preferred option: a Cloudflare Worker next to the bucket (workers/downloads). The site signs
+// "<file>:<expires>" with DOWNLOAD_SECRET and the Worker only serves it if the signature is valid.
 function signedWorkerUrl(key: string): string | null {
   const base = process.env.DOWNLOAD_BASE_URL;
   const secret = process.env.DOWNLOAD_SECRET;
@@ -70,7 +70,7 @@ export async function getDownload(fileName: string): Promise<Download> {
   }
 
   if (process.env.NODE_ENV === "production") {
-    throw new Error("Configura R2 (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET).");
+    throw new Error("Configure R2 (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET).");
   }
   const file = path.join(process.cwd(), "private-files", key);
   const stat = await fs.stat(file).catch(() => null);

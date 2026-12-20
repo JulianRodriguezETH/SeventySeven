@@ -1,16 +1,16 @@
 import { tunnelPriceUsd } from "@/lib/pricing";
 
-// Catálogo de túneles de SeventySeven.
+// SeventySeven tunnel catalog.
 //
-// Regla de oro: un túnel NUNCA incluye archivos del juego. Lo que se vende es
-// el trabajo de SeventySeven (runtime afinado, perfiles, presets, extras
-// originales). El jugador pone su propia copia del juego.
+// Golden rule: a tunnel NEVER includes game files. What is sold is
+// SeventySeven's work (tuned runtime, profiles, presets, original
+// extras). The player brings their own copy of the game.
 //
-// Los túneles de juegos de Nintendo (o cualquier juego sin versión de PC que
-// se pueda comprar) son siempre gratis: `free: true`.
+// Tunnels for Nintendo games (or any game without a PC version available
+// to buy) are always free: `free: true`.
 //
-// Este archivo es PÚBLICO. Solo lleva lo que se muestra en la web. El código
-// y los archivos de los túneles de pago viven en un repo privado y en R2.
+// This file is PUBLIC. It only holds what is shown on the website. The code
+// and files for paid tunnels live in a private repo and in R2.
 
 export type TunnelStatus = "disponible" | "proximamente";
 
@@ -18,40 +18,40 @@ type TunnelInput = {
   slug: string;
   title: string;
   tagline: string;
-  /** Túnel gratis (siempre en juegos sin versión de PC a la venta). */
+  /** Free tunnel (always for games without a PC version for sale). */
   free?: boolean;
-  /** Horas de trabajo del túnel. Define el precio (ver lib/pricing.ts). */
+  /** Hours of work on the tunnel. Determines the price (see lib/pricing.ts). */
   hours?: number;
-  /** false = las horas todavía son una estimación. */
+  /** false = the hours are still an estimate. */
   hoursFinal?: boolean;
-  /** Precio de lista del juego en Steam (USD). El túnel nunca cuesta más que esto. */
+  /** The game's Steam list price (USD). The tunnel never costs more than this. */
   gamePriceUsd?: number;
   status: TunnelStatus;
-  /** Cómo corre en Mac. */
+  /** How it runs on Mac. */
   engine: string;
-  /** Lo que el jugador necesita tener. */
+  /** What the player needs to have. */
   requires: string;
-  /** Lo que incluye el túnel. */
+  /** What the tunnel includes. */
   features: string[];
-  /** Extras originales hechos por SeventySeven. */
+  /** Original extras made by SeventySeven. */
   originals?: string[];
-  /** Avisos honestos (anti-cheat, rendimiento, etc.). */
+  /** Honest warnings (anti-cheat, performance, etc.). */
   notes?: string[];
-  /** Pasos de instalación que se muestran en la página. */
+  /** Installation steps shown on the page. */
   steps?: string[];
-  /** Enlaces a proyectos de terceros (se descargan de su fuente oficial). */
+  /** Links to third-party projects (downloaded from their official source). */
   links?: { label: string; url: string }[];
-  /** Archivo dentro de /private-files que entrega /api/download/<slug>. */
+  /** File inside /private-files served by /api/download/<slug>. */
   file?: string;
-  /** Tono del arte generado de la tarjeta (0–360). */
+  /** Hue of the card's generated art (0–360). */
   hue: number;
-  /** Arte del juego desde el CDN público de Steam (banner ancho y logo transparente). */
+  /** Game art from Steam's public CDN (wide banner and transparent logo). */
   heroImage?: string;
   logoImage?: string;
 };
 
 export type Tunnel = TunnelInput & {
-  /** Precio en USD (por horas, con tope en el precio del juego). 0 = gratis. Se cobra en SOL. */
+  /** Price in USD (hourly, capped at the game price). 0 = free. Charged in SOL. */
   priceUsd: number;
 };
 
@@ -98,7 +98,7 @@ const catalog: TunnelInput[] = [
     tagline: "The 1999 classic, modernized and running smooth on your Mac.",
     hours: 19,
     hoursFinal: true,
-    gamePriceUsd: 11.99, // precio de lista en Steam (US)
+    gamePriceUsd: 11.99, // Steam list price (US)
     status: "disponible",
     engine: "SeventySeven Engine (CrossOver-based Wine) + FFNx, Vulkan → Metal",
     requires: "FINAL FANTASY VIII (2013) on Steam",
@@ -134,8 +134,8 @@ const catalog: TunnelInput[] = [
     slug: "elden-ring",
     title: "Elden Ring",
     tagline: "The Lands Between on your Mac, with a profile tuned for this game alone.",
-    hours: 40, // estimación
-    gamePriceUsd: 59.99, // precio de lista en Steam (US), verificar
+    hours: 40, // estimate
+    gamePriceUsd: 59.99, // Steam list price (US), to verify
     status: "proximamente",
     engine: "SeventySeven Engine + DirectX → Metal, dedicated profile",
     requires: "Elden Ring on Steam (Windows version)",
@@ -155,8 +155,8 @@ const catalog: TunnelInput[] = [
     slug: "sekiro",
     title: "Sekiro: Shadows Die Twice",
     tagline: "Stable 60 FPS combat on Apple Silicon.",
-    hours: 20, // estimación
-    gamePriceUsd: 59.99, // precio de lista en Steam (US), verificar
+    hours: 20, // estimate
+    gamePriceUsd: 59.99, // Steam list price (US), to verify
     status: "proximamente",
     engine: "SeventySeven Engine + DirectX → Metal, dedicated profile",
     requires: "Sekiro on Steam (Windows version)",
@@ -168,8 +168,8 @@ const catalog: TunnelInput[] = [
     slug: "dark-souls-iii",
     title: "Dark Souls III",
     tagline: "The FromSoftware classic, tuned for Mac.",
-    hours: 20, // estimación
-    gamePriceUsd: 59.99, // precio de lista en Steam (US), verificar
+    hours: 20, // estimate
+    gamePriceUsd: 59.99, // Steam list price (US), to verify
     status: "proximamente",
     engine: "SeventySeven Engine + DirectX → Metal, dedicated profile",
     requires: "Dark Souls III on Steam (Windows version)",
@@ -182,8 +182,8 @@ const catalog: TunnelInput[] = [
 
 export const tunnels: Tunnel[] = catalog.map((t) => {
   if (!t.free && !(t.gamePriceUsd && t.gamePriceUsd > 0)) {
-    // Sin precio del juego no se puede aplicar el tope: mejor fallar que vender mal.
-    throw new Error(`El túnel de pago "${t.slug}" necesita gamePriceUsd.`);
+    // Without the game price the cap can't be applied: better to fail than to sell wrong.
+    throw new Error(`Paid tunnel "${t.slug}" requires gamePriceUsd.`);
   }
   return { ...t, priceUsd: t.free ? 0 : tunnelPriceUsd(t.hours ?? 0, t.gamePriceUsd!) };
 });

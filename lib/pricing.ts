@@ -1,28 +1,28 @@
-// Precio de cada túnel.
+// Price of each tunnel.
 //
-// Reglas:
-//  1. Se fija en DÓLARES y sube con cada hora de trabajo del túnel.
-//  2. Nunca puede costar más que el juego (precio de lista en Steam).
-//  3. Se cobra en SOL al cambio del momento de la compra (ver lib/sol-price.ts).
+// Rules:
+//  1. Set in DOLLARS, and goes up with each hour of work on the tunnel.
+//  2. It can never cost more than the game (Steam list price).
+//  3. Charged in SOL at the exchange rate at the time of purchase (see lib/sol-price.ts).
 
-/** Cuánto suma cada hora de trabajo al precio del túnel. */
+/** How much each hour of work adds to the tunnel price. */
 export const USD_PER_HOUR = 0.2;
-/** Precio mínimo de un túnel de pago. */
+/** Minimum price of a paid tunnel. */
 export const MIN_PRICE_USD = 2;
-/** Tope: fracción del precio del juego que puede costar el túnel (1 = igual al juego). */
+/** Cap: fraction of the game price the tunnel can cost (1 = same as the game). */
 export const MAX_FRACTION_OF_GAME = 1;
 
 export function priceForHours(hours: number): number {
   return Math.max(MIN_PRICE_USD, hours * USD_PER_HOUR);
 }
 
-/** Precio final en USD: por horas, con tope en el precio del juego. Redondeado a centavos. */
+/** Final price in USD: hourly, capped at the game price. Rounded down to cents. */
 export function tunnelPriceUsd(hours: number, gamePriceUsd: number): number {
   const cap = gamePriceUsd * MAX_FRACTION_OF_GAME;
   return Math.floor(Math.min(priceForHours(hours), cap) * 100) / 100;
 }
 
-/** true si el precio ya llegó al tope (precio del juego). */
+/** true if the price has reached the cap (the game price). */
 export function isAtCap(hours: number, gamePriceUsd: number): boolean {
   return priceForHours(hours) >= gamePriceUsd * MAX_FRACTION_OF_GAME;
 }

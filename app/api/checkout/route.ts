@@ -7,7 +7,7 @@ import { buildPaymentTx, solToLamports } from "@/lib/solana";
 import { getSolUsd, usdToSol } from "@/lib/sol-price";
 import { getTunnel, isFree } from "@/data/tunnels";
 
-// Crea un pedido para un túnel y devuelve la transacción para firmar.
+// Creates an order for a tunnel and returns the transaction to sign.
 export async function POST(req: Request) {
   const wallet = await getSessionWallet();
   if (!wallet) return err(401, "Sign in with your wallet first.");
@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   if (tunnel.status !== "disponible") return err(400, "This tunnel is not on sale yet.");
   if (await hasPurchased(wallet, tunnel.slug)) return err(409, "You already own this tunnel.");
 
-  // El precio SIEMPRE sale del servidor, nunca del navegador.
+  // The price ALWAYS comes from the server, never from the browser.
   // Se fija en USD y se convierte a SOL al cambio de este momento.
   let solUsd: number;
   try {

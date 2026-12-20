@@ -1,5 +1,5 @@
-// Arte de cada túnel: el banner del juego (CDN público de Steam) con su logo encima.
-// Si el túnel todavía no tiene arte, se muestran sus iniciales sobre líneas.
+// Art for each tunnel: the game banner (Steam's public CDN) with its logo on top.
+// If the tunnel has no art yet, its initials are shown over lines.
 type Props = { title: string; large?: boolean; image?: string; logo?: string };
 
 export default function TunnelArt({ title, large = false, image, logo }: Props) {

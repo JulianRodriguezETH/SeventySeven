@@ -10,7 +10,7 @@ import { explorerTx } from "@/lib/config";
 type Props = {
   slug: string;
   priceUsd: number;
-  /** Precio aproximado en SOL al cambio actual (el exacto se fija al comprar). */
+  /** Approximate SOL price at the current rate (the exact price is set at purchase). */
   approxSol: number | null;
   available: boolean;
   hasFile: boolean;

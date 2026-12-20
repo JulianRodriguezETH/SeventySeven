@@ -2,7 +2,7 @@
   "name": "seventyseven",
   "version": "2.0.0",
   "private": true,
-  "description": "SeventySeven — túneles de juegos afinados para Mac, cada uno con su precio en SOL.",
+  "description": "SeventySeven — game tunnels tuned for Mac, each with its own price in SOL.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

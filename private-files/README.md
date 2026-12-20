@@ -1,3 +1,3 @@
-Solo para desarrollo local: aquí puedes poner zips de prueba (por ejemplo `elden-ring.zip`).
-Esta carpeta está en .gitignore y .vercelignore: su contenido nunca llega al repo público ni al deploy.
-En producción los archivos viven en el bucket privado de Cloudflare R2.
+For local development only: you can put test files here (for example `elden-ring.zip`).
+This folder is in .gitignore and .vercelignore: its contents never reach the public repo or the deployment.
+In production the files live in the private Cloudflare R2 bucket.

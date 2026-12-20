@@ -3,15 +3,15 @@ import { Redis } from "@upstash/redis";
 import { promises as fs } from "fs";
 import path from "path";
 
-// Almacenamiento mínimo de clave/valor con expiración.
-// Producción: Upstash Redis. Desarrollo: archivo local .data/db.json.
+// Minimal key/value storage with expiration.
+// Production: Upstash Redis. Development: local file .data/db.json.
 
 type Entry = { v: unknown; exp?: number };
 
 interface Store {
   get<T>(key: string): Promise<T | null>;
   set(key: string, value: unknown, ttlSeconds?: number): Promise<void>;
-  /** Guarda solo si no existe. Devuelve true si la guardó. */
+  /** Stores only if the key does not exist. Returns true if it was stored. */
   setIfAbsent(key: string, value: unknown): Promise<boolean>;
   del(key: string): Promise<void>;
 }
@@ -48,7 +48,7 @@ class FileStore implements Store {
     await fs.mkdir(path.dirname(this.file), { recursive: true });
     await fs.writeFile(this.file, JSON.stringify(data, null, 2));
   }
-  // Serializa las operaciones para que no se pisen entre sí.
+  // Serializes operations so they don't overwrite each other.
   private run<T>(fn: (d: Record<string, Entry>) => Promise<T> | T, write: boolean): Promise<T> {
     const p = this.queue.then(async () => {
       const d = await this.load();
@@ -84,12 +84,12 @@ class FileStore implements Store {
 }
 
 function makeStore(): Store {
-  // Nombres de Upstash directo o de la integración de Vercel (KV_REST_API_*)
+  // Names from Upstash directly or from the Vercel integration (KV_REST_API_*)
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
   if (url && token) return new RedisStore(new Redis({ url, token }));
   if (process.env.NODE_ENV === "production") {
-    throw new Error("Configura UPSTASH_REDIS_REST_URL y UPSTASH_REDIS_REST_TOKEN en producción.");
+    throw new Error("Set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN in production.");
   }
   return new FileStore();
 }

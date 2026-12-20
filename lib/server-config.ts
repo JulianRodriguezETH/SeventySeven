@@ -9,7 +9,7 @@ export function sessionSecret(): string {
   const s = process.env.SESSION_SECRET;
   if (s && s.length >= 32) return s;
   if (process.env.NODE_ENV === "production") {
-    throw new Error("SESSION_SECRET falta o es muy corto (mínimo 32 caracteres).");
+    throw new Error("SESSION_SECRET is missing or too short (minimum 32 characters).");
   }
   return "dev-only-secret-no-usar-en-produccion-77777777";
 }

@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   const w = pk.toBase58();
   const nonce = await db().get<string>(keys.nonce(w));
   if (!nonce) return err(401, "Sign-in expired. Please try again.");
-  await db().del(keys.nonce(w)); // un solo uso
+  await db().del(keys.nonce(w)); // single use
 
   let sig: Uint8Array;
   try {

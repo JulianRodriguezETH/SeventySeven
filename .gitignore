@@ -9,7 +9,7 @@ out
 *.tsbuildinfo
 next-env.d.ts
 npm-debug.log*
-# Los archivos de los túneles nunca van al repo
+# Tunnel files never go into the repo
 private-files/*
 !private-files/README.md
 .env*

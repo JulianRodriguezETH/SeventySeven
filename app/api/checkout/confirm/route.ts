@@ -4,9 +4,9 @@ import { err } from "@/lib/http";
 import { getSessionWallet } from "@/lib/session";
 import { verifyPayment } from "@/lib/solana";
 
-// El navegador llama aquí después de enviar el pago. El servidor revisa la
-// blockchain y solo entonces registra la compra. Puede responder 202 (aún no
-// confirmado): el navegador reintenta.
+// The browser calls this after sending the payment. The server checks the
+// blockchain and only then records the purchase. It may respond 202 (not yet
+// confirmed): the browser retries.
 export async function POST(req: Request) {
   const wallet = await getSessionWallet();
   if (!wallet) return err(401, "Sign in with your wallet first.");
@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     return err(402, result.reason);
   }
 
-  // Una firma solo puede pagar un pedido.
+  // A signature can pay for only one order.
   const first = await db().setIfAbsent(keys.sig(result.signature), reference);
   if (!first && (await db().get<string>(keys.sig(result.signature))) !== reference) {
     return err(409, "That payment was already used for another order.");

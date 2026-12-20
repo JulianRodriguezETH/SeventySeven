@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { sessionSecret } from "./server-config";
 
 const COOKIE = "s77_session";
-const MAX_AGE = 60 * 60 * 24 * 30; // 30 días
+const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
 function sign(payload: string): string {
   return createHmac("sha256", sessionSecret()).update(payload).digest("base64url");
@@ -27,7 +27,7 @@ export async function destroySession() {
   (await cookies()).delete(COOKIE);
 }
 
-/** Devuelve la wallet de la sesión, o null. */
+/** Returns the session's wallet, or null. */
 export async function getSessionWallet(): Promise<string | null> {
   const raw = (await cookies()).get(COOKIE)?.value;
   if (!raw) return null;

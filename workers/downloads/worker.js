@@ -1,6 +1,6 @@
-// SeventySeven — descargas de túneles desde el bucket PRIVADO de R2.
-// La web firma cada enlace (HMAC-SHA256 de "<archivo>:<vence>") con DOWNLOAD_SECRET;
-// este Worker solo entrega el archivo si la firma es válida y no ha vencido.
+// SeventySeven — tunnel downloads from the PRIVATE R2 bucket.
+// The site signs each link (HMAC-SHA256 of "<file>:<expires>") with DOWNLOAD_SECRET;
+// this Worker only serves the file if the signature is valid and has not expired.
 const enc = new TextEncoder();
 
 function hexToBytes(hex) {

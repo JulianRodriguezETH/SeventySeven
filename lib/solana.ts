@@ -16,14 +16,14 @@ export function solToLamports(sol: number): number {
   return Math.round(sol * LAMPORTS_PER_SOL);
 }
 
-/** Crea la transacción de pago (sin firmar) con una referencia única. */
+/** Builds the (unsigned) payment transaction with a unique reference. */
 export async function buildPaymentTx(buyer: PublicKey, lamports: number) {
   const reference = Keypair.generate().publicKey;
   const { blockhash } = await connection.getLatestBlockhash("confirmed");
 
   const ix = SystemProgram.transfer({ fromPubkey: buyer, toPubkey: SELLER, lamports });
-  // La referencia va como cuenta extra (solo lectura): así podemos encontrar
-  // y validar esta transacción después (mismo método que Solana Pay).
+  // The reference is added as an extra (read-only) account so we can find
+  // and validate this transaction later (same method as Solana Pay).
   ix.keys.push({ pubkey: reference, isSigner: false, isWritable: false });
 
   const tx = new Transaction({ recentBlockhash: blockhash, feePayer: buyer }).add(ix);
@@ -37,11 +37,11 @@ export type VerifyResult =
   | { ok: false; pending: false; reason: string };
 
 /**
- * Verifica en la blockchain que existe una transacción confirmada que:
- *  - incluye la referencia del pedido,
- *  - la firmó y pagó la wallet del comprador,
- *  - aumentó el saldo del vendedor en al menos `lamports`,
- *  - no falló.
+ * Verifies on the blockchain that a confirmed transaction exists that:
+ *  - includes the order reference,
+ *  - was signed and paid for by the buyer's wallet,
+ *  - increased the seller's balance by at least `lamports`,
+ *  - did not fail.
  */
 export async function verifyPayment(opts: {
   reference: string;

@@ -8,7 +8,7 @@ import { RPC_URL } from "@/lib/config";
 import "@solana/wallet-adapter-react-ui/styles.css";
 
 type Account = {
-  /** Wallet con sesión iniciada en el servidor (no solo conectada). */
+  /** Wallet with a server-side session (not just connected). */
   sessionWallet: string | null;
   owned: string[];
   loading: boolean;
@@ -77,8 +77,8 @@ function AccountProvider({ children }: { children: React.ReactNode }) {
 }
 
 export default function Providers({ children }: { children: React.ReactNode }) {
-  // Lista vacía: las wallets modernas (Phantom, Solflare, Backpack...) se
-  // detectan solas con el estándar Wallet Standard.
+  // Empty list: modern wallets (Phantom, Solflare, Backpack...) are
+  // detected automatically via the Wallet Standard.
   const wallets = useMemo(() => [], []);
   return (
     <ConnectionProvider endpoint={RPC_URL}>

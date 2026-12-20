@@ -7,7 +7,7 @@ import TunnelActions from "@/components/TunnelActions";
 import { formatUsd } from "@/lib/pricing";
 import { getSolUsd, usdToSol } from "@/lib/sol-price";
 
-// El precio en SOL se recalcula cada 5 minutos.
+// The SOL price is recalculated every 5 minutes.
 export const revalidate = 300;
 
 type Props = { params: Promise<{ slug: string }> };
