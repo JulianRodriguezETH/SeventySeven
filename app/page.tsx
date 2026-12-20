@@ -4,6 +4,9 @@ import TunnelArt from "@/components/TunnelArt";
 import { formatUsd } from "@/lib/pricing";
 
 export default function Home() {
+  const ready = tunnels.filter((t) => t.status === "disponible");
+  const soon = tunnels.filter((t) => t.status !== "disponible");
+
   return (
     <>
       <section className="hero">
@@ -18,8 +21,8 @@ export default function Home() {
             </h1>
             <p className="lead">
               No more &ldquo;sometimes it works, sometimes it doesn&rsquo;t&rdquo;. Every SeventySeven tunnel is tested game
-              by game, with per-chip presets, mods and shaders ready to go. Pay once, in SOL, only for the game you want to
-              play — and a tunnel never costs more than the game itself.
+              by game, with per-chip presets and mods ready to go. Pay once, in SOL, only for the game you want to play —
+              and a tunnel never costs more than the game itself.
             </p>
             <div className="hero-cta">
               <a href="#catalog" className="btn btn-primary btn-lg">
@@ -30,9 +33,14 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <figure className="hero-art inked" style={{ margin: 0 }}>
-            <img src="/art/lamia.jpg" alt="" />
-          </figure>
+          <div className="collage" aria-hidden="true">
+            <figure className="collage-main inked">
+              <img src="/art/lamia.jpg" alt="" />
+            </figure>
+            <figure className="collage-side inked">
+              <img src="/art/lamia2.jpg" alt="" />
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -40,9 +48,9 @@ export default function Home() {
         <p className="eyebrow">Catalog</p>
         <h2>Tunnels</h2>
         <div className="grid">
-          {tunnels.map((t) => (
-            <Link key={t.slug} href={`/tunnel/${t.slug}`} className="card inked">
-              <TunnelArt title={t.title} />
+          {ready.map((t) => (
+            <Link key={t.slug} href={`/tunnel/${t.slug}`} className="card card-wide inked">
+              <TunnelArt title={t.title} image={t.heroImage} logo={t.logoImage} />
               <div className="card-body">
                 <div className="card-top">
                   <h3>{t.title}</h3>
@@ -51,22 +59,28 @@ export default function Home() {
                   </span>
                 </div>
                 <p className="muted">{t.tagline}</p>
-                {t.status === "proximamente" && <span className="tag tag-soon">Coming soon</span>}
+                <span className="card-cta">Get the tunnel →</span>
               </div>
             </Link>
           ))}
         </div>
+        {soon.length > 0 && (
+          <div className="soon">
+            <span className="soon-label">Next up</span>
+            {soon.map((t) => (
+              <span key={t.slug} className="tag tag-soon">
+                {t.title}
+                {isFree(t) ? " · free" : ""}
+              </span>
+            ))}
+          </div>
+        )}
       </section>
 
-      <section className="wrap section">
-        <div className="art-strip">
-          <figure className="tall inked">
-            <img src="/art/lamia2.jpg" alt="" />
-          </figure>
-          <figure className="inked">
-            <img src="/art/lamia3.jpg" alt="" />
-          </figure>
-        </div>
+      <section className="wrap band-wrap" aria-hidden="true">
+        <figure className="band inked">
+          <img src="/art/lamia3.jpg" alt="" />
+        </figure>
       </section>
 
       <section id="how-it-works" className="wrap section">
@@ -83,7 +97,7 @@ export default function Home() {
           </li>
           <li className="inked">
             <strong>Press Play</strong>
-            <span>The SeventySeven app sets everything up and launches the game. It is yours forever on that wallet.</span>
+            <span>Open the tunnel file with the SeventySeven app. It sets everything up and launches the game.</span>
           </li>
         </ol>
       </section>

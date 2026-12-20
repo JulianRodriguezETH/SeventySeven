@@ -45,6 +45,9 @@ type TunnelInput = {
   file?: string;
   /** Tono del arte generado de la tarjeta (0–360). */
   hue: number;
+  /** Arte del juego desde el CDN público de Steam (banner ancho y logo transparente). */
+  heroImage?: string;
+  logoImage?: string;
 };
 
 export type Tunnel = TunnelInput & {
@@ -58,7 +61,7 @@ const catalog: TunnelInput[] = [
     title: "Ocarina of Time",
     tagline: "Native Apple Silicon port with randomizer and SeventySeven originals.",
     free: true,
-    status: "disponible",
+    status: "proximamente",
     engine: "Ship of Harkinian (native port, no emulation)",
     requires: "Your own ROM, dumped from a cartridge you own",
     features: [
@@ -93,9 +96,10 @@ const catalog: TunnelInput[] = [
     slug: "final-fantasy-viii",
     title: "Final Fantasy VIII",
     tagline: "The 1999 classic, modernized and running smooth on your Mac.",
-    hours: 19, // en desarrollo
-    gamePriceUsd: 11.99, // precio de lista en Steam (US), verificar
-    status: "proximamente",
+    hours: 19,
+    hoursFinal: true,
+    gamePriceUsd: 11.99, // precio de lista en Steam (US)
+    status: "disponible",
     engine: "SeventySeven Engine (CrossOver-based Wine) + FFNx, Vulkan → Metal",
     requires: "FINAL FANTASY VIII (2013) on Steam",
     features: [
@@ -110,9 +114,21 @@ const catalog: TunnelInput[] = [
       "Speed boost frame skipping: higher multipliers stay smooth",
       "Image presets tuned per Apple chip",
     ],
-    notes: ["Community mods are downloaded from their official sources and keep their authors' credits."],
+    steps: [
+      "Buy the tunnel and download final-fantasy-viii.s77.",
+      "Open it with the SeventySeven app (double-click the file).",
+      "Press Install: the app sets up Steam, you sign in once, and it downloads your copy of the game.",
+      "Press Play.",
+    ],
+    notes: [
+      "Includes FFNx 1.26 (GPL-3.0) with our speed boost patch. Source code and credits ship with the tunnel.",
+      "You need your own copy of FINAL FANTASY VIII on Steam. We never sell or share the game.",
+    ],
     file: "final-fantasy-viii.s77",
     hue: 205,
+    heroImage:
+      "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/39150/2ea467f1899337d8c45527ade57ae2ac0a5007b0/library_hero.jpg",
+    logoImage: "https://cdn.cloudflare.steamstatic.com/steam/apps/39150/logo.png",
   },
   {
     slug: "elden-ring",

@@ -83,14 +83,21 @@ h3 { font-size: 1.15rem; font-weight: 300; }
 .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
 .lead { color: var(--muted); font-size: 1.12rem; max-width: 560px; font-weight: 300; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.hero-art { aspect-ratio: 560 / 653; overflow: hidden; background: #111; }
-.hero-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-/* Franja de arte */
-.art-strip { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 20px; align-items: stretch; }
-.art-strip figure { margin: 0; overflow: hidden; background: #111; }
-.art-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.art-strip .tall { aspect-ratio: 529 / 731; }
+/* Collage de arte de la portada: pieza principal + pieza alta encimada */
+.collage { position: relative; width: 100%; max-width: 520px; justify-self: end; padding: 0 0 48px 0; }
+.collage figure { margin: 0; overflow: hidden; background: #111; }
+.collage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.collage-main { width: 80%; aspect-ratio: 560 / 653; transform: rotate(-2deg); }
+.collage-side {
+  position: absolute; right: 0; bottom: 0; width: 42%; aspect-ratio: 529 / 731;
+  transform: rotate(3deg); box-shadow: 0 0 0 8px var(--bg);
+}
+/* lamia2 es una foto con marco blanco: acercar para quedarse con la pintura */
+.collage-side img { transform: scale(1.16); }
+/* Banda panorámica (lamia3 es horizontal) */
+.band-wrap { padding-top: 8px; padding-bottom: 8px; }
+.band { margin: 0; overflow: hidden; background: #111; aspect-ratio: 859 / 305; }
+.band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* Catálogo */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
@@ -100,6 +107,15 @@ h3 { font-size: 1.15rem; font-weight: 300; }
 .card-body p { margin: 0; font-size: .95rem; }
 .card-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
 .card-top h3 { margin: 0; }
+.card-cta { margin-top: 8px; font-weight: 400; letter-spacing: .04em; }
+/* Túnel destacado: tarjeta ancha con el banner del juego */
+.card-wide { grid-column: 1 / -1; }
+.card-wide .art { aspect-ratio: 1920 / 620; }
+.card-wide .card-body { padding: 22px 26px 26px; }
+.card-wide h3 { font-size: 1.6rem; font-weight: 200; }
+.soon { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+.soon .tag-soon { margin-top: 0; }
+.soon-label { color: var(--muted); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; margin-right: 6px; }
 
 .tag {
   display: inline-block; white-space: nowrap; font-size: .74rem; font-weight: 400; letter-spacing: .06em;
@@ -115,7 +131,22 @@ h3 { font-size: 1.15rem; font-weight: 300; }
   background: repeating-linear-gradient(135deg, transparent 0 13px, var(--faint) 13px 14px), var(--bg);
 }
 .art-lg { border: var(--border) solid var(--ink); border-radius: var(--radius); }
+.art-photo { background: #111; }
+.art-photo .art-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.art-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,0) 55%); }
+.art-photo .art-logo {
+  position: absolute; left: 6%; top: 50%; transform: translateY(-50%); z-index: 1;
+  width: 34%; max-width: 360px; filter: drop-shadow(0 4px 18px rgba(0,0,0,.6));
+}
+.art-lg.art-photo { aspect-ratio: 16 / 9; }
+.art-lg.art-photo .art-logo { width: 46%; }
 .art-initials { font-size: clamp(2.6rem, 6vw, 4.8rem); font-weight: 100; letter-spacing: -0.04em; color: var(--ink); }
+
+/* Cómo funciona: arte a la izquierda, pasos a la derecha */
+.how-grid { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 48px; align-items: center; }
+.how-art { margin: 0; overflow: hidden; background: #111; aspect-ratio: 529 / 731; }
+.how-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.how-grid .how { grid-template-columns: 1fr; }
 
 /* Cómo funciona */
 .how { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: s; }
@@ -160,8 +191,11 @@ h3 { font-size: 1.15rem; font-weight: 300; }
 
 @media (max-width: 860px) {
   .hero { padding: 48px 0 40px; }
-  .hero-grid, .tunnel-head, .tunnel-cols, .art-strip { grid-template-columns: 1fr; gap: 28px; }
-  .hero-art { max-width: 420px; }
+  .hero-grid, .tunnel-head, .tunnel-cols, .how-grid { grid-template-columns: 1fr; gap: 28px; }
+  .collage { justify-self: start; max-width: 420px; }
+  .how-art { max-width: 360px; }
+  .card-wide .art { aspect-ratio: 16 / 9; }
+  .art-photo .art-logo { width: 52%; }
   .logo { font-size: 1.7rem; }
 }
 

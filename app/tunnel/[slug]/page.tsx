@@ -30,12 +30,12 @@ export default async function TunnelPage({ params }: Props) {
 
   return (
     <div className="wrap tunnel">
-      <Link href="/#catalogo" className="back">
+      <Link href="/#catalog" className="back">
         ← Catalog
       </Link>
 
       <div className="tunnel-head">
-        <TunnelArt title={t.title} large />
+        <TunnelArt title={t.title} large image={t.heroImage} logo={t.logoImage} />
         <div className="tunnel-intro">
           <div className="tags">
             <span className={isFree(t) ? "tag tag-free" : "tag"}>{isFree(t) ? "Free" : "One-time payment"}</span>
