@@ -5,11 +5,14 @@ import { formatUsd } from "@/lib/pricing";
 
 export default function Home() {
   const ready = tunnels.filter((t) => t.status === "disponible");
-  const soon = tunnels.filter((t) => t.status !== "disponible");
 
   return (
     <>
       <section className="hero">
+        <div className="hero-bg" aria-hidden="true">
+          <img className="hero-bg-a" src="/art/lamia.jpg" alt="" />
+          <img className="hero-bg-b" src="/art/lamia2.jpg" alt="" />
+        </div>
         <div className="wrap hero-grid">
           <div>
             <p className="eyebrow">For Apple Silicon Macs · M1 to M4</p>
@@ -33,14 +36,6 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="collage" aria-hidden="true">
-            <figure className="collage-main inked">
-              <img src="/art/lamia.jpg" alt="" />
-            </figure>
-            <figure className="collage-side inked">
-              <img src="/art/lamia2.jpg" alt="" />
-            </figure>
-          </div>
         </div>
       </section>
 
@@ -49,7 +44,7 @@ export default function Home() {
         <h2>Tunnels</h2>
         <div className="grid">
           {ready.map((t) => (
-            <Link key={t.slug} href={`/tunnel/${t.slug}`} className="card card-wide inked">
+            <Link key={t.slug} href={`/tunnel/${t.slug}`} className="card card-feature inked">
               <TunnelArt title={t.title} image={t.heroImage} logo={t.logoImage} />
               <div className="card-body">
                 <div className="card-top">
@@ -64,23 +59,6 @@ export default function Home() {
             </Link>
           ))}
         </div>
-        {soon.length > 0 && (
-          <div className="soon">
-            <span className="soon-label">Next up</span>
-            {soon.map((t) => (
-              <span key={t.slug} className="tag tag-soon">
-                {t.title}
-                {isFree(t) ? " · free" : ""}
-              </span>
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section className="wrap band-wrap" aria-hidden="true">
-        <figure className="band inked">
-          <img src="/art/lamia3.jpg" alt="" />
-        </figure>
       </section>
 
       <section id="how-it-works" className="wrap section">
