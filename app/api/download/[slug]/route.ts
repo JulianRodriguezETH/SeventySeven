@@ -34,7 +34,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   const name = path.basename(dl.file);
   return new Response(Readable.toWeb(createReadStream(dl.file)) as ReadableStream, {
     headers: {
-      "Content-Type": "application/zip",
+      "Content-Type": dl.file.endsWith(".s77") ? "application/octet-stream" : "application/zip",
       "Content-Length": String(dl.size),
       "Content-Disposition": `attachment; filename="${name}"`,
       "Cache-Control": "private, no-store",

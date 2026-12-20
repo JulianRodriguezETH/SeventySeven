@@ -111,7 +111,7 @@ const catalog: TunnelInput[] = [
       "Image presets tuned per Apple chip",
     ],
     notes: ["Community mods are downloaded from their official sources and keep their authors' credits."],
-    file: "final-fantasy-viii.zip",
+    file: "final-fantasy-viii.s77",
     hue: 205,
   },
   {
@@ -132,7 +132,7 @@ const catalog: TunnelInput[] = [
       "Online play may not work because of anti-cheat: this tunnel is meant for offline play.",
       "Final performance is published when the tunnel leaves testing.",
     ],
-    file: "elden-ring.zip",
+    file: "elden-ring.s77",
     hue: 38,
   },
   {
@@ -145,7 +145,7 @@ const catalog: TunnelInput[] = [
     engine: "SeventySeven Engine + DirectX → Metal, dedicated profile",
     requires: "Sekiro on Steam (Windows version)",
     features: ["One-click install", "Per-chip presets", "Controller support"],
-    file: "sekiro.zip",
+    file: "sekiro.s77",
     hue: 0,
   },
   {
@@ -159,7 +159,7 @@ const catalog: TunnelInput[] = [
     requires: "Dark Souls III on Steam (Windows version)",
     features: ["One-click install", "Per-chip presets", "Controller support"],
     notes: ["Online play may not work because of anti-cheat."],
-    file: "dark-souls-iii.zip",
+    file: "dark-souls-iii.s77",
     hue: 265,
   },
 ];
