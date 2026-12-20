@@ -107,7 +107,7 @@ h3 { font-size: 1.15rem; font-weight: 300; }
 .card-top h3 { margin: 0; }
 .card-cta { margin-top: 8px; font-weight: 400; letter-spacing: .04em; }
 /* Túnel destacado: tarjeta ancha con el banner del juego */
-.card-feature { max-width: 560px; }
+.card-feature { max-width: 380px; }
 .card-feature .art { aspect-ratio: 16 / 9; }
 .card-feature .art-logo { width: 46%; }
 
