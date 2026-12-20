@@ -1,11 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Yellowtail } from "next/font/google";
+import localFont from "next/font/local";
 import Providers from "@/components/Providers";
 import Header from "@/components/Header";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], weight: ["100", "200", "300", "400"], variable: "--font-inter" });
-const script = Yellowtail({ subsets: ["latin"], weight: "400", variable: "--font-script" });
+// Fonts ship with the site (no Google Fonts fetch at build time, which sometimes fails on Vercel).
+// Inter (OFL-1.1) variable 100–400 and Yellowtail (Apache-2.0), latin subset.
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 400",
+  variable: "--font-inter",
+  display: "swap",
+});
+const script = localFont({
+  src: "./fonts/yellowtail-latin.woff2",
+  weight: "400",
+  variable: "--font-script",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "SeventySeven — Game tunnels for Mac",
