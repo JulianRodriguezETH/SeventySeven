@@ -21,6 +21,9 @@ export default function Header() {
           {!isHome && <span className="logo">SeventySeven</span>}
         </Link>
         <nav className="header-actions">
+          <Link href="/get-the-app" className="btn btn-ghost btn-sm">
+            Get the app
+          </Link>
           {needsLogin && (
             <button className="btn btn-primary btn-sm" onClick={() => login().catch(() => undefined)}>
               Sign in

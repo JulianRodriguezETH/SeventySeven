@@ -116,7 +116,7 @@ const catalog: TunnelInput[] = [
     ],
     steps: [
       "Buy the tunnel and download final-fantasy-viii.s77.",
-      "Open it with the SeventySeven app (double-click the file).",
+      "Get the free SeventySeven app (seventyseven.aeisone.com/get-the-app) and double-click the file.",
       "Press Install: the app sets up Steam, you sign in once, and it downloads your copy of the game.",
       "Press Play.",
     ],

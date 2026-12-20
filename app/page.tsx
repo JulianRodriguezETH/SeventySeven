@@ -31,9 +31,9 @@ export default function Home() {
               <a href="#catalog" className="btn btn-primary btn-lg">
                 Browse tunnels
               </a>
-              <a href="#how-it-works" className="btn btn-ghost btn-lg">
-                How it works
-              </a>
+              <Link href="/get-the-app" className="btn btn-ghost btn-lg">
+                Get the app
+              </Link>
             </div>
           </div>
         </div>
@@ -75,7 +75,10 @@ export default function Home() {
           </li>
           <li className="inked">
             <strong>Press Play</strong>
-            <span>Open the tunnel file with the SeventySeven app. It sets everything up and launches the game.</span>
+            <span>
+              Open the tunnel file with the free <Link href="/get-the-app" style={{ textDecoration: "underline" }}>SeventySeven app</Link>.
+              It sets everything up and launches the game.
+            </span>
           </li>
         </ol>
       </section>
