@@ -1,6 +1,7 @@
 import "server-only";
 import { promises as fs } from "fs";
 import path from "path";
+import { createHmac } from "crypto";
 import { S3Client, GetObjectCommand, HeadObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
@@ -28,8 +29,27 @@ export type Download =
 
 const LINK_TTL_SECONDS = 300;
 
+// Opción preferida: Worker de Cloudflare junto al bucket (workers/downloads). La web firma
+// "<archivo>:<vence>" con DOWNLOAD_SECRET y el Worker solo entrega si la firma es válida.
+function signedWorkerUrl(key: string): string | null {
+  const base = process.env.DOWNLOAD_BASE_URL;
+  const secret = process.env.DOWNLOAD_SECRET;
+  if (!base || !secret) return null;
+  const exp = Math.floor(Date.now() / 1000) + LINK_TTL_SECONDS;
+  const sig = createHmac("sha256", secret).update(`${key}:${exp}`).digest("hex");
+  return `${base.replace(/\/$/, "")}/${encodeURIComponent(key)}?exp=${exp}&sig=${sig}`;
+}
+
 export async function getDownload(fileName: string): Promise<Download> {
   const key = path.basename(fileName);
+
+  const signed = signedWorkerUrl(key);
+  if (signed) {
+    const head = await fetch(signed, { method: "HEAD", cache: "no-store" }).catch(() => null);
+    if (!head || head.status === 404) return { kind: "missing" };
+    if (!head.ok) throw new Error(`Download service error (${head.status}).`);
+    return { kind: "redirect", url: signed };
+  }
 
   if (r2) {
     try {
