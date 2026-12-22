@@ -147,7 +147,7 @@ const catalog: TunnelInput[] = [
     gamePriceUsd: 9.99, // Steam list price (US)
     capUsd: 19.99, // includes XPhistory, which only ships with this tunnel
     license: "xphistory",
-    status: "proximamente",
+    status: "disponible",
     engine: "tModLoader (the official Terraria mod loader), running natively on Apple Silicon",
     requires: "Terraria on Steam",
     features: [
