@@ -151,7 +151,7 @@ const catalog: TunnelInput[] = [
     engine: "tModLoader (the official Terraria mod loader), running natively on Apple Silicon",
     requires: "Terraria on Steam",
     features: [
-      "Native on Apple Silicon: tModLoader normally runs through Rosetta on Mac, this tunnel runs it arm64",
+      "Native on Apple Silicon: tModLoader normally runs through Rosetta on Mac; this tunnel runs it arm64 (in our tests, 58-60 FPS instead of 33 with Calamity, Thorium and Fargo's Souls loaded)",
       "Terraria and tModLoader installed from your Steam account with one button",
       "A prettier world: shaders (sun glow, atmospheric haze) and smooth lighting, at 60 FPS on Apple Silicon",
       "SeventySeven mod packs: quality of life, Calamity, Thorium and Fargo's Souls, downloaded in one click inside the game",
