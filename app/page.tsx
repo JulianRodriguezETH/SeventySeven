@@ -24,8 +24,7 @@ export default function Home() {
             </h1>
             <p className="lead">
               No more &ldquo;sometimes it works, sometimes it doesn&rsquo;t&rdquo;. Every SeventySeven tunnel is tested game
-              by game, with per-chip presets and mods ready to go. Pay once, in SOL, only for the game you want to play —
-              and a tunnel never costs more than the game itself.
+              by game, with per-chip presets and mods ready to go. Pay once, in SOL, only for the game you want to play.
             </p>
             <div className="hero-cta">
               <a href="#catalog" className="btn btn-primary btn-lg">

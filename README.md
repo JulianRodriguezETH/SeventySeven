@@ -38,9 +38,11 @@ Rules (`lib/pricing.ts`):
 
 1. The price is set in **dollars** and **goes up with each hour of work**: US$0.20 per hour (minimum US$2).
 2. **A tunnel never costs more than the game** (Steam list price, `gamePriceUsd`). Once it reaches that, the price stays fixed even if work continues.
-3. It is charged in **SOL at the exchange rate at the time** of purchase (`lib/sol-price.ts`, CoinGecko).
+3. **Exception: tunnels that include an original SeventySeven product.** They set their own cap (`capUsd` in `data/tunnels.ts`). Today only Terraria does: XPhistory comes free with it and only with it.
+4. It is charged in **SOL at the exchange rate at the time** of purchase (`lib/sol-price.ts`, CoinGecko).
 
 Examples: 25 h → US$5 · 40 h → US$8 · 100 h → US$20 · 400 h → capped at the game price.
+Terraria (`capUsd: 19.99`): 100 h → **US$19.99**.
 
 While a tunnel is in development, `hours` is an estimate. When it is finished, the real hours are set along with `hoursFinal: true`.
 A paid tunnel without `gamePriceUsd` fails the build on purpose.

@@ -35,6 +35,16 @@ type TunnelInput = {
   features: string[];
   /** Original extras made by SeventySeven. */
   originals?: string[];
+  /**
+   * Own price cap, only for tunnels that include an original SeventySeven product such as XPhistory
+   * (see lib/pricing.ts, rule 3). Without it, the cap is the game price.
+   */
+  capUsd?: number;
+  /**
+   * The tunnel includes an original SeventySeven product that needs a license, signed for the buyer's
+   * Steam account when the app installs the tunnel (/activate/<slug>, /api/license/<slug>).
+   */
+  license?: "xphistory";
   /** Honest warnings (anti-cheat, performance, etc.). */
   notes?: string[];
   /** Installation steps shown on the page. */
@@ -51,7 +61,7 @@ type TunnelInput = {
 };
 
 export type Tunnel = TunnelInput & {
-  /** Price in USD (hourly, capped at the game price). 0 = free. Charged in SOL. */
+  /** Price in USD (hourly, capped at the game price or at capUsd). 0 = free. Charged in SOL. */
   priceUsd: number;
 };
 
@@ -130,6 +140,47 @@ const catalog: TunnelInput[] = [
     logoImage: "https://cdn.cloudflare.steamstatic.com/steam/apps/39150/logo.png",
   },
   {
+    slug: "terraria",
+    title: "Terraria",
+    tagline: "Terraria native on Apple Silicon, with mod packs ready to go and XPhistory, the step-by-step guide that only ships here.",
+    hours: 100, // estimate: tunnel + XPhistory, the work that makes this tunnel what it is
+    gamePriceUsd: 9.99, // Steam list price (US)
+    capUsd: 19.99, // includes XPhistory, which only ships with this tunnel
+    license: "xphistory",
+    status: "proximamente",
+    engine: "tModLoader (the official Terraria mod loader), running natively on Apple Silicon",
+    requires: "Terraria on Steam",
+    features: [
+      "Native on Apple Silicon: tModLoader normally runs through Rosetta on Mac, this tunnel runs it arm64",
+      "Terraria and tModLoader installed from your Steam account with one button",
+      "A prettier world: shaders (sun glow, atmospheric haze) and smooth lighting, at 60 FPS on Apple Silicon",
+      "SeventySeven mod packs: quality of life, Calamity, Thorium and Fargo's Souls, downloaded in one click inside the game",
+    ],
+    originals: [
+      "XPhistory, full version: one optimized route, one step at a time, checked off automatically",
+      "XPhistory guides for Calamity (also Infernum), Thorium and Fargo's Souls bosses",
+      "Arrow with distance to life crystals, ores, altars and the next boss",
+      "What each item is for, and what you can sell or throw away",
+      "Every achievement on the route, class plans and a run timer",
+    ],
+    steps: [
+      "Buy the tunnel and download terraria.s77.",
+      "Get the free SeventySeven app (seventyseven.aeisone.com/get-the-app) and double-click the file.",
+      "Press Install: the app installs Terraria and tModLoader from your Steam account, adds XPhistory and activates it in your browser.",
+      "Press Play. In tModLoader, open Workshop → Mod Packs and press Download Missing Mods on a SeventySeven pack.",
+    ],
+    notes: [
+      "You need your own copy of Terraria on Steam. We never sell or share the game.",
+      "Third-party mods are downloaded from the tModLoader Steam Workshop. They are free and belong to their authors.",
+      "XPhistory comes free with this tunnel and is not available anywhere else.",
+      "Not affiliated with or endorsed by Re-Logic or the tModLoader team.",
+    ],
+    file: "terraria.s77",
+    hue: 110,
+    heroImage: "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/library_hero.jpg",
+    logoImage: "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/logo.png",
+  },
+  {
     slug: "elden-ring",
     title: "Elden Ring",
     tagline: "The Lands Between on your Mac, with a profile tuned for this game alone.",
@@ -184,7 +235,7 @@ export const tunnels: Tunnel[] = catalog.map((t) => {
     // Without the game price the cap can't be applied: better to fail than to sell wrong.
     throw new Error(`Paid tunnel "${t.slug}" requires gamePriceUsd.`);
   }
-  return { ...t, priceUsd: t.free ? 0 : tunnelPriceUsd(t.hours ?? 0, t.gamePriceUsd!) };
+  return { ...t, priceUsd: t.free ? 0 : tunnelPriceUsd(t.hours ?? 0, t.gamePriceUsd!, t.capUsd) };
 });
 
 export function getTunnel(slug: string): Tunnel | undefined {

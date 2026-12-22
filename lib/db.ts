@@ -122,7 +122,25 @@ export const keys = {
   order: (reference: string) => `order:${reference}`,
   sig: (signature: string) => `sig:${signature}`,
   purchase: (wallet: string, slug: string) => `purchase:${wallet}:${slug}`,
+  /** Steam accounts that activated the tunnel's license (see bindSteamAccount). */
+  licenseSteam: (wallet: string, slug: string) => `license-steam:${wallet}:${slug}`,
 };
+
+/** How many Steam accounts one purchase can activate (your Mac + one more, e.g. a family account). */
+export const MAX_STEAM_ACCOUNTS = 2;
+
+/**
+ * Ties a Steam account to a purchase. Returns false if the purchase already has MAX_STEAM_ACCOUNTS
+ * other accounts. An account that is already tied always passes (reinstalling never fails).
+ */
+export async function bindSteamAccount(wallet: string, slug: string, steamId64: string): Promise<boolean> {
+  const k = keys.licenseSteam(wallet, slug);
+  const list = (await db().get<string[]>(k)) ?? [];
+  if (list.includes(steamId64)) return true;
+  if (list.length >= MAX_STEAM_ACCOUNTS) return false;
+  await db().set(k, [...list, steamId64]);
+  return true;
+}
 
 export async function hasPurchased(wallet: string, slug: string): Promise<boolean> {
   return (await db().get<Purchase>(keys.purchase(wallet, slug))) !== null;
